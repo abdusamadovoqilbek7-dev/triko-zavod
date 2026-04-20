@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Triko Zavodi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f0ede8;--surf:#fff;--surf2:#f7f6f3;
+  --bdr:#e2ddd7;--bdr2:#c8c3bc;
+  --txt:#18170f;--muted:#6b6860;--hint:#a09d97;
+  --blue:#1d60e0;--blue-l:#e8f0ff;--blue-d:#1548b8;
+  --green:#159040;--green-l:#e8f8ef;--green-d:#0f7033;
+  --amber:#c97c05;--amber-l:#fff8e1;--amber-d:#a06004;
+  --red:#d02020;--red-l:#fff0f0;--red-d:#a81818;
+  --purple:#6830d0;--purple-l:#f3eeff;--purple-d:#5020a8;
+  --r:12px;--rs:8px;--rxs:6px
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.5;min-height:100svh}
+
+/* Layout */
+#wrap{max-width:860px;margin:0 auto;padding:12px 12px 60px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid var(--bdr2);border-radius:var(--rs);padding:8px 16px;cursor:pointer;font-size:13px;font-weight:600;background:var(--surf);color:var(--txt);transition:.12s;line-height:1;font-family:inherit;white-space:nowrap}
+.btn:hover{background:var(--surf2)}
+.btn:active{transform:scale(.97)}
+.btn.b-blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn.b-blue:hover{background:var(--blue-d)}
+.btn.b-green{background:var(--green);border-color:var(--green);color:#fff}.btn.b-green:hover{background:var(--green-d)}
+.btn.b-amber{background:var(--amber-l);border-color:#f0c060;color:var(--amber-d)}
+.btn.b-red{background:var(--red-l);border-color:#f0a0a0;color:var(--red-d)}
+.btn.sm{padding:5px 11px;font-size:12px;border-radius:var(--rxs)}
+.btn.full{width:100%;padding:11px}
+
+/* Cards */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:9px}
+
+/* Badge */
+.bdg{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.bdg-gray  {background:#f0ede8;color:#5a5650}
+.bdg-amber {background:var(--amber-l);color:var(--amber-d);border:1px solid #f0d070}
+.bdg-blue  {background:var(--blue-l);color:var(--blue-d);border:1px solid #b8d0ff}
+.bdg-orange{background:#fff4e8;color:#c06010;border:1px solid #f0c080}
+.bdg-red   {background:var(--red-l);color:var(--red-d);border:1px solid #f0b0b0}
+.bdg-purple{background:var(--purple-l);color:var(--purple-d);border:1px solid #d0b8ff}
+.bdg-green {background:var(--green-l);color:var(--green-d);border:1px solid #a8e8c0}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-bottom:1rem}
+.stat{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:.8rem .7rem;text-align:center}
+.stat-n{font-size:26px;font-weight:800;line-height:1}
+.stat-l{font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
+.stat-s{font-size:10px;color:var(--hint);margin-top:1px}
+
+/* Header */
+.hdr{display:flex;justify-content:space-between;align-items:center;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:.7rem 1.1rem;margin-bottom:.9rem}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+
+/* Form */
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.fg input,.fg select{width:100%;border:1.5px solid var(--bdr2);border-radius:var(--rs);padding:9px 12px;font-size:14px;background:var(--surf);color:var(--txt);font-family:inherit;outline:none;transition:.12s}
+.fg input:focus,.fg select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,96,224,.12)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+/* Section title */
+.stl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:1.1rem 0 .55rem;display:flex;align-items:center;gap:7px}
+.stl-count{background:var(--surf2);border:1px solid var(--bdr);border-radius:99px;padding:1px 8px;font-size:11px;color:var(--muted)}
+
+/* Party card */
+.pc{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:8px;transition:.12s}
+.pc:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.pc-no{font-size:17px;font-weight:800}
+.pc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:7px;margin-top:2px}
+.mk{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--hint)}
+.mv{font-size:14px;font-weight:700;margin-top:2px}
+.pc-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr)}
+.hbtn{font-size:12px;color:var(--blue);cursor:pointer;background:none;border:none;padding:4px 0;font-family:inherit;font-weight:600}
+.hlist{margin-top:7px;padding-top:7px;border-top:1px solid var(--bdr)}
+.hi{display:flex;gap:7px;font-size:12px;color:var(--muted);padding:3px 0}
+.hdot{width:5px;height:5px;min-width:5px;border-radius:50%;background:var(--bdr2);margin-top:5px}
+
+/* Login */
+.login{max-width:520px;margin:2rem auto}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin-bottom:1.2rem}
+.lc{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);padding:1rem;cursor:pointer;text-align:center;transition:.15s}
+.lc:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 16px rgba(29,96,224,.15)}
+.lc:active{transform:scale(.97)}
+.lc-name{font-size:14px;font-weight:700;margin-top:8px}
+.lc-role{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Tabs */
+.tabs{display:flex;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:.9rem}
+.tab{flex:1;padding:9px 6px;font-size:13px;font-weight:700;border:none;background:none;cursor:pointer;color:var(--muted);transition:.12s;font-family:inherit}
+.tab.on{background:var(--surf);color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* Table */
+.tw{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:9px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+th{text-align:left;padding:8px 12px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surf2);border-bottom:1px solid var(--bdr);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surf2)}
+tfoot td{font-weight:700;background:var(--surf2)}
+
+/* Modal */
+.modal-wrap{display:flex;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;background:rgba(0,0,0,.5);min-height:480px}
+.modal{background:var(--surf);border-radius:var(--r);padding:1.4rem;width:100%;max-width:400px;margin-top:1.5rem}
+.modal-title{font-size:18px;font-weight:800;margin-bottom:1rem}
+
+/* Toast */
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--txt);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;z-index:9999;white-space:nowrap;pointer-events:none;max-width:calc(100vw - 2rem);text-align:center}
+
+/* WS status */
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot-on{background:var(--green)}
+.dot-off{background:var(--red)}
+.dot-wait{background:var(--amber)}
+
+/* Empty */
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.empty svg{margin-bottom:.5rem;opacity:.4}
+
+@media(max-width:480px){
+  #wrap{padding:8px 8px 60px}
+  .fr{grid-template-columns:1fr}
+  th,td{padding:7px 9px}
+  .btn.full{font-size:14px;padding:12px}
+}
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+// ─── Constants ────────────────────────────────────────────────────────────
+const COLORS=['Oq','Qora',"Ko'k",'Qizil','Yashil','Sariq','Kulrang','Pushti','Binafsha',"To'q sariq",'Jigarrang','Navo'];
+const SIZES=['XS','S','M','L','XL','XXL','3XL'];
+const RC={bichuv:'#7c3aed',potok1:'#1d60e0',potok2:'#c97c05',potok3:'#d02020',potok4:'#159040',admin:'#18170f'};
+const RL={bichuv:'Bichuv',potok1:'1-Potok',potok2:'2-Potok',potok3:'3-Potok',potok4:'Dazmol',admin:'Admin'};
+const STC={
+  bichuv:     {l:'Bichuvda',        c:'bdg-gray'},
+  p1_pending: {l:'Tasdiq kutilmoqda',c:'bdg-amber'},
+  potok1:     {l:'1-Potokda',        c:'bdg-blue'},
+  potok2:     {l:'2-Potokda',        c:'bdg-orange'},
+  potok3:     {l:'3-Potokda',        c:'bdg-red'},
+  potok4:     {l:'Dazmol/Upakovka',  c:'bdg-purple'},
+  done:       {l:'Yakunlandi',       c:'bdg-green'},
+};
+
+// ─── State ────────────────────────────────────────────────────────────────
+let DB={workers:[],parties:[],nextId:1};
+let user=null,loginStep=null,pinVal='';
+let showForm=false;
+let fd={no:'',rang:'Oq',razmer:'M',soni:'',sana:today()};
+let adminTab='dash';
+let openHist=new Set();
+let showWkModal=false;
+let wf={id:'',name:'',role:'bichuv',label:'',pin:'',pin2:''};
+let wsState='connecting'; // connecting | open | closed
+let toastT=null;
+let ws=null;
+
+function today(){return new Date().toISOString().slice(0,10);}
+
+// ─── Toast ────────────────────────────────────────────────────────────────
+function toast(msg,ms=3000){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.style.opacity='1';
+  clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity='0',ms);
+}
+
+// ─── WebSocket ────────────────────────────────────────────────────────────
+function connectWS(){
+  wsState='connecting';render();
+  const proto=location.protocol==='https:'?'wss':'ws';
+  ws=new WebSocket(`${proto}://${location.host}`);
+
+  ws.onopen=()=>{wsState='open';render();};
+  ws.onclose=()=>{wsState='closed';render();setTimeout(connectWS,3000);};
+  ws.onerror=()=>ws.close();
+  ws.onmessage=e=>{
+    const msg=JSON.parse(e.data);
+    if(msg.type==='init'){
+      DB.workers=msg.db.workers;
+      DB.parties=msg.db.parties;
+      DB.nextId=msg.db.nextId;
+      render();return;
+    }
+    if(msg.type==='db_update'){
+      DB.workers=msg.db.workers;
+      DB.parties=msg.db.parties;
+      render();return;
+    }
+    if(msg.type==='party_new'){
+      if(!DB.parties.find(p=>p.id===msg.party.id))DB.parties.unshift(msg.party);
+      toast(`Yangi partiya №${msg.party.no}`);render();return;
+    }
+    if(msg.type==='party_update'){
+      const i=DB.parties.findIndex(p=>p.id===msg.party.id);
+      if(i>=0)DB.parties[i]=msg.party;
+      toast(`Partiya №${msg.party.no} yangilandi`);render();return;
+    }
+    if(msg.type==='party_delete'){
+      DB.parties=DB.parties.filter(p=>p.id!==msg.id);render();return;
+    }
+  };
+}
+
+// ─── API ──────────────────────────────────────────────────────────────────
+async function api(method,url,body){
+  const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'Xato');
+  return d;
+}
+
+// ─── Auth ──────────────────────────────────────────────────────────────────
+function pickWorker(id){loginStep=DB.workers.find(w=>w.id===id);pinVal='';render();}
+async function doLogin(){
+  try{
+    user=await api('POST','/api/login',{id:loginStep.id,pin:pinVal});
+    loginStep=null;pinVal='';render();
+  }catch(e){toast(e.message);pinVal='';render();}
+}
+function doLogout(){user=null;loginStep=null;showForm=false;openHist=new Set();render();}
+
+// ─── Party actions ────────────────────────────────────────────────────────
+async function createParty(){
+  if(!fd.no.trim()){toast('Partiya raqamini kiriting');return;}
+  if(!fd.soni||parseInt(fd.soni)<1){toast('Ish sonini kiriting');return;}
+  try{
+    await api('POST','/api/parties',{...fd,soni:parseInt(fd.soni),userId:user.id});
+    showForm=false;fd={no:'',rang:'Oq',razmer:'M',soni:'',sana:today()};render();
+  }catch(e){toast(e.message);}
+}
+async function reqParty(id){
+  const p=DB.parties.find(x=>x.id===id);
+  try{await api('PATCH',`/api/parties/${id}`,{status:'p1_pending',userId:user.id,action:"1-Potok so'rovi",reqBy:user.id});}
+  catch(e){toast(e.message);}
+}
+async function confParty(id){
+  try{await api('PATCH',`/api/parties/${id}`,{status:'potok1',userId:user.id,action:'Bichuv tasdiqladi'});}
+  catch(e){toast(e.message);}
+}
+async function xfer(id,to,action){
+  try{await api('PATCH',`/api/parties/${id}`,{status:to,userId:user.id,action});}
+  catch(e){toast(e.message);}
+}
+async function delParty(id,no){
+  if(!confirm(`Partiya №${no} o'chirilsinmi?`))return;
+  try{await api('DELETE',`/api/parties/${id}`);}
+  catch(e){toast(e.message);}
+}
+async function addWorker(){
+  if(!wf.id||!wf.name||!wf.pin){toast("Barcha maydonlar to'ldirilishi kerak");return;}
+  if(wf.pin!==wf.pin2){toast('PIN-kodlar mos kelmadi');return;}
+  if(wf.pin.length<4){toast('PIN kamida 4 ta raqam bo\'lishi kerak');return;}
+  try{
+    await api('POST','/api/workers',{...wf,label:wf.label||wf.name});
+    showWkModal=false;wf={id:'',name:'',role:'bichuv',label:'',pin:'',pin2:''};
+    toast('Yangi ishchi qo\'shildi');render();
+  }catch(e){toast(e.message);}
+}
+async function delWorker(id,name){
+  if(!confirm(`${name} ni o'chirishni tasdiqlaysizmi?`))return;
+  try{await api('DELETE',`/api/workers/${id}`);}
+  catch(e){toast(e.message);}
+}
+function toggleHist(id){openHist.has(id)?openHist.delete(id):openHist.add(id);render();}
+
+// ─── Helpers ──────────────────────────────────────────────────────────────
+function wname(id){return(DB.workers.find(w=>w.id===id)||{name:id}).name;}
+function av(name,role,sz=34){
+  const c=RC[role]||'#374151';
+  return `<div class="av" style="width:${sz}px;height:${sz}px;min-width:${sz}px;background:${c}1a;color:${c};font-size:${Math.round(sz*.38)}px">${name[0]}</div>`;
+}
+function bdg(st){const s=STC[st]||{l:st,c:'bdg-gray'};return `<span class="bdg ${s.c}">${s.l}</span>`;}
+
+// ─── Party card ───────────────────────────────────────────────────────────
+function pcard(p,btns=''){
+  const exp=openHist.has(p.id);
+  const creator=DB.workers.find(w=>w.id===p.by);
+  return `<div class="pc">
+    <div class="pc-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="pc-no">№${p.no}</span>${bdg(p.status)}
+      </div>
+    </div>
+    <div class="pc-meta">
+      <div><div class="mk">Rang</div><div class="mv">${p.rang}</div></div>
+      <div><div class="mk">Razmer</div><div class="mv">${p.razmer}</div></div>
+      <div><div class="mk">Ish soni</div><div class="mv" style="color:var(--blue)">${p.soni} d.</div></div>
+      <div><div class="mk">Sana</div><div class="mv" style="font-size:12px">${p.sana}</div></div>
+      ${creator?`<div><div class="mk">Bichuv</div><div class="mv" style="font-size:12px">${creator.name}</div></div>`:''}
+    </div>
+    ${btns?`<div class="pc-act">${btns}</div>`:''}
+    ${p.hist?.length?`<button class="hbtn" onclick="toggleHist(${p.id})">${exp?'▲ Yopish':'▼ Tarix ('+p.hist.length+')'}</button>
+    ${exp?`<div class="hlist">${p.hist.map(h=>`<div class="hi"><div class="hdot"></div><span style="flex:1">${h.a} — <strong>${wname(h.u)}</strong></span><span style="color:var(--hint);font-size:11px">${h.t}</span></div>`).join('')}</div>`:''}`:''}</div>`;
+}
+
+// ─── App header ───────────────────────────────────────────────────────────
+function hdrEl(){
+  const stMap={open:['dot-on','Jonli'],connecting:['dot-wait','Ulanmoqda...'],closed:['dot-off','Uzildi']};
+  const [dc,dl]=stMap[wsState]||stMap.closed;
+  return `<div class="hdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      ${av(user.name,user.role)}
+      <div>
+        <div style="font-weight:800;font-size:15px">${user.name}</div>
+        <div style="font-size:11px;color:var(--muted)">${user.label}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="display:flex;align-items:center;gap:5px">
+        <span class="dot ${dc}"></span>
+        <span style="font-size:11px;color:var(--muted)">${dl}</span>
+      </span>
+      <button class="btn sm" onclick="doLogout()">Chiqish</button>
+    </div>
+  </div>`;
+}
+
+// ─── Login ────────────────────────────────────────────────────────────────
+function renderLogin(){
+  if(loginStep){
+    const w=loginStep;
+    return `<div class="login">
+      <button class="btn sm" onclick="loginStep=null;render()" style="margin-bottom:1rem">← Orqaga</button>
+      <div class="card" style="border:2px solid var(--blue-l)">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.1rem">
+          ${av(w.name,w.role,48)}
+          <div>
+            <div style="font-size:18px;font-weight:800">${w.name}</div>
+            <div style="font-size:13px;color:var(--muted)">${w.label}</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>PIN-kodni kiriting</label>
+          <input type="password" inputmode="numeric" maxlength="8"
+            value="${pinVal}" oninput="pinVal=this.value"
+            onkeydown="if(event.key==='Enter')doLogin()"
+            placeholder="••••"
+            style="font-size:24px;letter-spacing:10px;text-align:center;padding:12px" autofocus>
+        </div>
+        <button class="btn b-blue full" onclick="doLogin()">Kirish</button>
+      </div>
+    </div>`;
+  }
+  return `<div class="login">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">TIZIM</div>
+    <div style="font-size:28px;font-weight:900;margin-bottom:3px;letter-spacing:-.5px">Triko Zavodi</div>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:1.3rem">O'zingizni tanlang va PIN kiriting</div>
+    <div class="lgrid">
+      ${DB.workers.map(w=>`<div class="lc" onclick="pickWorker('${w.id}')">
+        ${av(w.name,w.role,42)}
+        <div class="lc-name">${w.name}</div>
+        <div class="lc-role">${RL[w.role]||w.role}</div>
+      </div>`).join('')}
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+      <span class="dot ${wsState==='open'?'dot-on':'dot-off'}"></span>
+      <span style="font-size:12px;color:var(--hint)">${wsState==='open'?'Server bilan ulangan':'Ulanmoqda...'}</span>
+    </div>
+  </div>`;
+}
+
+// ─── Bichuv ───────────────────────────────────────────────────────────────
+function renderBichuv(){
+  const mine=DB.parties.filter(p=>p.by===user.id);
+  const pend=mine.filter(p=>p.status==='p1_pending');
+  const rest=mine.filter(p=>p.status!=='p1_pending');
+  const f=fd;
+  let h=hdrEl();
+  h+=`<div class="stats">
+    <div class="stat"><div class="stat-n">${mine.length}</div><div class="stat-l">Jami</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--blue)">${mine.filter(p=>p.status==='bichuv').length}</div><div class="stat-l">Bichuvda</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--amber)">${pend.length}</div><div class="stat-l">Tasdiq</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--green)">${mine.filter(p=>p.status==='done').length}</div><div class="stat-l">Tayyor</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--blue)">${mine.reduce((s,p)=>s+p.soni,0)}</div><div class="stat-l">Jami dona</div></div>
+  </div>`;
+  if(!showForm){
+    h+=`<button class="btn b-blue full" onclick="showForm=true;render()" style="margin-bottom:.9rem">+ Yangi partiya yaratish</button>`;
+  }else{
+    h+=`<div class="card" style="border:2px solid var(--blue-l)">
+      <div style="font-weight:800;font-size:16px;margin-bottom:.9rem">Yangi partiya</div>
+      <div class="fg"><label>Partiya raqami *</label>
+        <input value="${f.no}" oninput="fd.no=this.value" placeholder="Masalan: 2025-001" autofocus></div>
+      <div class="fr">
+        <div class="fg"><label>Rang</label>
+          <select onchange="fd.rang=this.value">${COLORS.map(c=>`<option ${c===f.rang?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="fg"><label>Razmer</label>
+          <select onchange="fd.razmer=this.value">${SIZES.map(s=>`<option ${s===f.razmer?'selected':''}>${s}</option>`).join('')}</select></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Ish soni (dona) *</label>
+          <input type="number" min="1" value="${f.soni}" oninput="fd.soni=this.value" placeholder="0"></div>
+        <div class="fg"><label>Sana</label>
+          <input type="date" value="${f.sana}" onchange="fd.sana=this.value"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn b-green" onclick="createParty()" style="flex:1">Saqlash</button>
+        <button class="btn" onclick="showForm=false;render()">Bekor</button>
+      </div>
+    </div>`;
+  }
+  if(pend.length){
+    h+=`<div class="stl" style="color:var(--amber)">Tasdiqlash kerak <span class="stl-count">${pend.length}</span></div>`;
+    pend.forEach(p=>{
+      const req=DB.workers.find(w=>w.id===p.req_by);
+      h+=pcard(p,`<button class="btn b-green sm" onclick="confParty(${p.id})">✓ Tasdiqlash — ${req?.name||''}</button>`);
+    });
+  }
+  h+=`<div class="stl">Mening partiyalarim <span class="stl-count">${rest.length}</span></div>`;
+  if(!rest.length&&!pend.length)h+=`<div class="empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="12" y2="15"/></svg><div style="font-size:14px">Hali partiya yaratilmagan</div></div>`;
+  rest.forEach(p=>h+=pcard(p));
+  return h;
+}
+
+// ─── Potok (generic) ──────────────────────────────────────────────────────
+function renderPotok(from,my,to,myTitle,toAction){
+  const avail=DB.parties.filter(p=>p.status===from);
+  const mine=DB.parties.filter(p=>p.status===my);
+  let h=hdrEl();
+  h+=`<div class="stats">
+    <div class="stat"><div class="stat-n" style="color:var(--blue)">${avail.length}</div><div class="stat-l">Qabul mumkin</div></div>
+    <div class="stat"><div class="stat-n">${mine.length}</div><div class="stat-l">Mening ishlarim</div></div>
+    <div class="stat"><div class="stat-n">${mine.reduce((s,p)=>s+p.soni,0)}</div><div class="stat-l">Jami dona</div></div>
+  </div>`;
+  if(avail.length){
+    h+=`<div class="stl" style="color:var(--blue)">Qabul qilish mumkin <span class="stl-count">${avail.length}</span></div>`;
+    avail.forEach(p=>h+=pcard(p,`<button class="btn b-blue sm" onclick="xfer(${p.id},'${my}','Qabul qilindi')">Qabul qilish</button>`));
+  }
+  if(mine.length){
+    h+=`<div class="stl">${myTitle} <span class="stl-count">${mine.length}</span></div>`;
+    mine.forEach(p=>h+=pcard(p,`<button class="btn b-green sm" onclick="xfer(${p.id},'${to}','${toAction}')">${toAction} →</button>`));
+  }
+  if(!avail.length&&!mine.length)h+=`<div class="empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div style="font-size:14px">Hozircha ish yo'q</div></div>`;
+  return h;
+}
+
+// ─── Admin ────────────────────────────────────────────────────────────────
+function renderAdmin(){
+  const all=DB.parties;
+  const stages=[
+    {k:'bichuv',n:'Bichuv',c:'var(--muted)'},
+    {k:'p1_pending',n:'Tasdiq',c:'var(--amber)'},
+    {k:'potok1',n:'1-Potok',c:'var(--blue)'},
+    {k:'potok2',n:'2-Potok',c:'var(--amber)'},
+    {k:'potok3',n:'3-Potok',c:'var(--red)'},
+    {k:'potok4',n:'Dazmol',c:'var(--purple)'},
+    {k:'done',n:'Yakunlangan',c:'var(--green)'},
+  ];
+  let h=hdrEl();
+  h+=`<div class="tabs">
+    <button class="tab ${adminTab==='dash'?'on':''}" onclick="adminTab='dash';render()">Dashboard</button>
+    <button class="tab ${adminTab==='all'?'on':''}" onclick="adminTab='all';render()">Barcha</button>
+    <button class="tab ${adminTab==='workers'?'on':''}" onclick="adminTab='workers';render()">Ishchilar</button>
+  </div>`;
+
+  if(adminTab==='dash'){
+    h+=`<div class="stats">`;
+    stages.forEach(sg=>{
+      const ps=all.filter(p=>p.status===sg.k),tot=ps.reduce((s,p)=>s+p.soni,0);
+      h+=`<div class="stat"><div class="stat-n" style="color:${sg.c}">${ps.length}</div><div class="stat-l">${sg.n}</div>${ps.length?`<div class="stat-s">${tot} dona</div>`:''}</div>`;
+    });
+    h+=`</div>`;
+    const active=all.filter(p=>p.status!=='done');
+    h+=`<div class="card" style="background:var(--surf2);border:none;display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-bottom:.9rem">
+      <span>Jarayonda: <strong>${active.length} partiya · ${active.reduce((s,p)=>s+p.soni,0)} dona</strong></span>
+      <span>Yakunlangan: <strong>${all.filter(p=>p.status==='done').length} ta</strong></span>
+    </div>`;
+    stages.forEach(sg=>{
+      const ps=all.filter(p=>p.status===sg.k);if(!ps.length)return;
+      const tot=ps.reduce((s,p)=>s+p.soni,0);
+      h+=`<div class="stl" style="color:${sg.c}">${sg.n} <span class="stl-count">${ps.length} ta · ${tot} dona</span></div>
+      <div class="tw"><table><thead><tr><th>Partiya №</th><th>Rang</th><th>Razmer</th><th>Dona</th><th>Sana</th><th>Bichuv ustasi</th></tr></thead>
+        <tbody>${ps.map(p=>`<tr><td style="font-weight:800">${p.no}</td><td>${p.rang}</td><td>${p.razmer}</td>
+          <td style="font-weight:800;color:var(--blue)">${p.soni}</td>
+          <td style="color:var(--muted)">${p.sana}</td>
+          <td style="color:var(--muted)">${wname(p.by)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="3" style="color:var(--muted)">Jami</td><td style="color:var(--blue)">${tot}</td><td colspan="2"></td></tr></tfoot>
+      </table></div>`;
+    });
+
+  }else if(adminTab==='all'){
+    h+=`<div class="tw"><table><thead><tr><th>Partiya №</th><th>Rang</th><th>Razmer</th><th>Dona</th><th>Sana</th><th>Holat</th><th>Bichuv</th><th></th></tr></thead>
+      <tbody>${all.length?all.map(p=>`<tr>
+        <td style="font-weight:800">${p.no}</td><td>${p.rang}</td><td>${p.razmer}</td>
+        <td style="font-weight:700">${p.soni}</td>
+        <td style="color:var(--muted)">${p.sana}</td>
+        <td>${bdg(p.status)}</td>
+        <td style="color:var(--muted)">${wname(p.by)}</td>
+        <td><button class="btn b-red sm" onclick="delParty(${p.id},'${p.no}')">✕</button></td>
+      </tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:2rem">Hali partiya yo'q</td></tr>`}
+      </tbody></table></div>`;
+
+  }else{
+    h+=`<button class="btn b-blue" onclick="showWkModal=true;render()" style="margin-bottom:.9rem">+ Yangi ishchi qo'shish</button>`;
+    h+=`<div class="tw"><table><thead><tr><th>Ism</th><th>ID</th><th>Rol</th><th>Lavozim</th><th></th></tr></thead>
+      <tbody>${DB.workers.map(w=>`<tr>
+        <td><div style="display:flex;align-items:center;gap:8px">${av(w.name,w.role,28)}<strong>${w.name}</strong></div></td>
+        <td style="color:var(--muted);font-family:monospace;font-size:12px">${w.id}</td>
+        <td><span class="bdg bdg-blue">${RL[w.role]||w.role}</span></td>
+        <td style="color:var(--muted);font-size:12px">${w.label}</td>
+        <td>${w.id!=='admin'?`<button class="btn b-red sm" onclick="delWorker('${w.id}','${w.name}')">O'chirish</button>`:''}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+
+    if(showWkModal){
+      const f=wf;
+      h+=`<div class="modal-wrap" onclick="if(event.target===this){showWkModal=false;render()}">
+        <div class="modal">
+          <div class="modal-title">Yangi ishchi qo'shish</div>
+          <div class="fg"><label>ID (kichik harf, bo'sh joysiz)</label>
+            <input value="${f.id}" oninput="wf.id=this.value" placeholder="b3, p5 kabi"></div>
+          <div class="fg"><label>Ism Familiya</label>
+            <input value="${f.name}" oninput="wf.name=this.value" placeholder="Ism Familiya"></div>
+          <div class="fg"><label>Rol</label>
+            <select onchange="wf.role=this.value">
+              ${Object.entries(RL).map(([k,v])=>`<option value="${k}" ${k===f.role?'selected':''}>${v}</option>`).join('')}
+            </select></div>
+          <div class="fg"><label>Lavozim nomi (ixtiyoriy)</label>
+            <input value="${f.label}" oninput="wf.label=this.value" placeholder="1-Potok · Brend/Chontak"></div>
+          <div class="fr">
+            <div class="fg"><label>PIN-kod (min 4 raqam)</label>
+              <input type="password" inputmode="numeric" maxlength="8" value="${f.pin}" oninput="wf.pin=this.value" placeholder="••••"></div>
+            <div class="fg"><label>PIN-ni takrorlang</label>
+              <input type="password" inputmode="numeric" maxlength="8" value="${f.pin2}" oninput="wf.pin2=this.value" placeholder="••••"></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn b-green" onclick="addWorker()" style="flex:1">Saqlash</button>
+            <button class="btn" onclick="showWkModal=false;render()">Bekor</button>
+          </div>
+        </div>
+      </div>`;
+    }
+  }
+  return h;
+}
+
+// ─── Main render ──────────────────────────────────────────────────────────
+function render(){
+  const root=document.getElementById('wrap');
+  if(!user){root.innerHTML=renderLogin();return;}
+  const r=user.role;
+  root.innerHTML=
+    r==='bichuv' ? renderBichuv():
+    r==='potok1' ? renderPotok('bichuv','potok1','potok2','Mening ishlarim · Brend + Chontak',"2-Potokka o'tkaz"):
+    r==='potok2' ? renderPotok('potok1','potok2','potok3','Mening ishlarim · Butlash',"3-Potokka o'tkaz"):
+    r==='potok3' ? renderPotok('potok2','potok3','potok4','Mening ishlarim · Rezinka (bel/poycha)',"Dazmolga o'tkaz"):
+    r==='potok4' ? renderPotok('potok3','potok4','done','Dazmol · Etiketka · Upakovka',"Yakunlash"):
+    r==='admin'  ? renderAdmin():'';
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────
+render();
+connectWS();
+</script>
+</body>
+</html>
